@@ -382,7 +382,7 @@
           </div>
           <div class="why-item">
             <img src="img/top-salsas.jpg" alt="">
-            <div><h3>3 salsas a elegir</h3><p>Unagi, mango, culantro mayo y spicy mayo. Vos escogés.</p></div>
+            <div><h3>Hasta 3 salsas</h3><p>Unagi, mango, culantro mayo y spicy mayo. Vos escogés.</p></div>
           </div>
           <div class="why-item">
             <span class="ico" aria-hidden="true">💬</span>
@@ -396,7 +396,7 @@
       <div class="wrap">
         <div class="center-head">
           <h2>Elegí tu <em>sabor</em></h2>
-          <p>Todas vienen con kani salad, aguacate y 3 salsas a elegir.</p>
+          <p>Todas vienen con kani salad, aguacate y hasta 3 salsas a elegir.</p>
         </div>
         <div class="flavors">
           <article class="flavor">
@@ -441,7 +441,7 @@
             <li>Tu proteína: salmón, atún, camarón o pollo teriyaki</li>
             <li>Salsas y ajonjolí por encima</li>
           </ul>
-          <p class="sauces-title">Escogé 3 salsas:</p>
+          <p class="sauces-title">Escogé hasta 3 salsas:</p>
           <div class="sauces">
             <span class="sauce" style="--dot:#6b3a24">Unagi</span>
             <span class="sauce" style="--dot:#f5c518">Mango</span>
@@ -470,14 +470,14 @@
       <div class="wrap">
         <div class="order-box">
           <h2>Armá tu pedido</h2>
-          <p>Elegí tu sabor y tus 3 salsas. Al final te abrimos WhatsApp con el pedido listo para enviar.</p>
+          <p>Elegí tu sabor y tus salsas. Al final te abrimos WhatsApp con el pedido listo para enviar.</p>
           <p class="horario"><span class="estado"></span> <span class="horario-texto"></span></p>
 
           <div class="order-form">
             <p class="step">1. Elegí el sabor</p>
             <div class="choices" id="op-sabor"></div>
 
-            <p class="step">2. Escogé 3 salsas <span class="count" id="salsas-cuenta">0/3</span></p>
+            <p class="step">2. Escogé de 1 a 3 salsas <span class="count" id="salsas-cuenta">0/3</span></p>
             <div class="choices" id="op-salsas"></div>
             <button type="button" class="btn btn-dark add" id="agregar" disabled>+ Agregar al pedido</button>
 
@@ -532,7 +532,8 @@
     const NUMERO = "50686572650";  // tu WhatsApp, con 506 adelante. Es el ÚNICO lugar donde está tu número.
     const SABORES = { "Salmón": 4500, "Atún": 4500, "Camarón": 4500, "Pollo Teriyaki": 4500 };
     const SALSAS = ["Unagi", "Mango", "Culantro mayo", "Spicy mayo"];
-    const SALSAS_POR_BURGER = 3;
+    const SALSAS_POR_BURGER = 3;   // máximo de salsas por burger
+    const SALSAS_MINIMO = 1;       // mínimo para poder agregarla
 
     // Horario (hora de Costa Rica). Días: 0=domingo, 1=lunes ... 5=viernes, 6=sábado
     const DIAS_ABIERTO = [5, 6, 0];
@@ -593,7 +594,7 @@
       for (const b of $("op-sabor").children) b.setAttribute("aria-pressed", b.dataset.valor === sabor);
       for (const b of $("op-salsas").children) b.setAttribute("aria-pressed", salsas.includes(b.dataset.valor));
       $("salsas-cuenta").textContent = `${salsas.length}/${SALSAS_POR_BURGER}`;
-      $("agregar").disabled = !sabor || salsas.length !== SALSAS_POR_BURGER;
+      $("agregar").disabled = !sabor || salsas.length < SALSAS_MINIMO;
 
       $("lista").innerHTML = "";
       pedido.forEach((b, i) => {
