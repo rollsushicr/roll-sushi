@@ -6,7 +6,7 @@
   <title>Roll Sushi · Sushi Burgers en Costa Rica</title>
   <meta name="description" content="Roll Sushi: sushi burgers de salmón, atún, camarón y pollo teriyaki con kani salad, aguacate y tus salsas favoritas. Pedí en línea y retirá o mandá tu Uber Flash.">
   <meta property="og:title" content="Roll Sushi · Sushi Burgers">
-  <meta property="og:description" content="Salmón, atún, camarón y pollo teriyaki. Pedí por WhatsApp.">
+  <meta property="og:description" content="Salmón, atún, camarón y pollo teriyaki. Pedí en línea en rollsushicr.com">
   <meta property="og:image" content="img/trio.jpg">
   <link rel="icon" href="img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -386,7 +386,7 @@
           </div>
           <div class="why-item">
             <span class="ico" aria-hidden="true">💬</span>
-            <div><h3>Pedí fácil</h3><p>Escribinos por WhatsApp o Instagram y te la tenemos lista.</p></div>
+            <div><h3>Pedí fácil</h3><p>Llená el <a href="#pedir">formulario</a>, dale click al botón de enviar y te la tenemos lista.</p></div>
           </div>
         </div>
       </div>
@@ -614,7 +614,8 @@
       pintarPago(pago(), conUber);
       const falta = [];
       if (!pedido.length) falta.push("agregá al menos una burger");
-      if (!$("nombre").value.trim()) falta.push("escribí tu nombre");      $("enviar").disabled = falta.length > 0;
+      if (!$("nombre").value.trim()) falta.push("escribí tu nombre");
+      $("enviar").disabled = falta.length > 0;
       const aviso = estaAbierto() ? "" : " Ahora estamos cerrados: lo confirmamos cuando abramos.";
       $("falta").textContent = (falta.length ? "Falta: " + falta.join(", ") + "." : "Se va a abrir WhatsApp con tu pedido. Solo tocá Enviar.") + aviso;
     }
