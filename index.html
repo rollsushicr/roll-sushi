@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Roll Sushi · Sushi Burgers en Costa Rica</title>
-  <meta name="description" content="Roll Sushi: sushi burgers de salmón, atún, camarón y pollo teriyaki con kani salad, aguacate y tus salsas favoritas. Pedí por WhatsApp al 8657-2650.">
+  <meta name="description" content="Roll Sushi: sushi burgers de salmón, atún, camarón y pollo teriyaki con kani salad, aguacate y tus salsas favoritas. Pedí en línea y retirá o mandá tu Uber Flash.">
   <meta property="og:title" content="Roll Sushi · Sushi Burgers">
-  <meta property="og:description" content="Salmón, atún, camarón y el nuevo pollo teriyaki. Pedí por WhatsApp.">
+  <meta property="og:description" content="Salmón, atún, camarón y pollo teriyaki. Pedí por WhatsApp.">
   <meta property="og:image" content="img/trio.jpg">
   <link rel="icon" href="img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,6 +52,17 @@
     .btn-ghost { background: transparent; }
     .btn-ghost:hover { background: var(--ink); color: #fff; }
     .btn svg { width: 18px; height: 18px; flex: none; }
+    .btn-order {
+      background: var(--orange); border-color: var(--orange); color: #fff;
+      padding: 17px 34px; font-size: 1.08rem; font-weight: 600;
+      box-shadow: 0 12px 28px rgba(226, 96, 43, .45);
+    }
+    .btn-order:hover { background: var(--ink); border-color: var(--ink); box-shadow: 0 12px 28px rgba(0, 0, 0, .3); }
+    @media (prefers-reduced-motion: no-preference) {
+      .btn-order { animation: latido 2.4s ease-in-out 1.5s infinite; }
+      .btn-order:hover { animation: none; }
+      @keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    }
 
     /* ---------- Header ---------- */
     .top { position: relative; z-index: 10; }
@@ -238,6 +249,58 @@
     .order .btn-line:hover { background: #fff; color: var(--ink); }
     .order .phone { display: inline-block; margin-top: 26px; font-family: "DM Serif Display", serif; font-size: 2rem; text-decoration: none; position: relative; z-index: 1; }
 
+    /* ---------- Formulario de pedido ---------- */
+    [hidden] { display: none !important; }
+    .order-form {
+      position: relative; z-index: 1; max-width: 640px; margin: 0 auto 30px; text-align: left;
+      background: var(--card); color: var(--ink); border-radius: var(--radius); padding: 24px;
+      box-shadow: 0 20px 50px rgba(60, 30, 10, .18);
+    }
+    .order-form .step { font-weight: 600; margin: 22px 0 10px; color: var(--ink); max-width: none; }
+    .order-form .step:first-child { margin-top: 0; }
+    .order-form .count { color: var(--orange); margin-left: 6px; }
+    .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+    .choice {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px;
+      border: 1.5px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-size: .9rem; cursor: pointer;
+    }
+    .choice[aria-pressed="true"], .choice:has(input:checked) { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .choice input { accent-color: var(--orange); margin: 0; }
+    .order-form .add { margin-top: 16px; }
+    .btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+    .cart { list-style: none; padding: 0; margin: 0; }
+    .cart li { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
+    .cart li span { flex: 1; }
+    .cart li small { color: var(--muted); display: block; }
+    .cart .remove { border: 0; background: none; font-size: 1.2rem; cursor: pointer; color: var(--muted); padding: 4px 8px; }
+    .order-form .empty { color: var(--muted); font-size: .9rem; margin: 0; max-width: none; }
+    .order-form .total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; font-weight: 600; }
+    .order-form .total b { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 1.8rem; color: var(--orange); }
+    .field { display: grid; gap: 4px; margin-top: 12px; font-size: .88rem; font-weight: 500; }
+    .field input, .field textarea {
+      font: inherit; font-weight: 400; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; width: 100%;
+    }
+    .field small { color: var(--muted); font-weight: 400; }
+    .btn-wa { width: 100%; margin-top: 22px; background: var(--green); border-color: var(--green); color: #fff; white-space: normal; }
+    .pickup { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--bg); font-size: .88rem; }
+    .pickup a { color: var(--orange); font-weight: 600; }
+    .pickup small { display: block; color: var(--muted); margin-top: 4px; }
+    .pickup .copiar { margin-left: 6px; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 2px 10px; font: inherit; font-size: .8rem; cursor: pointer; }
+
+    /* ---------- Aviso temporal (se escribe en aviso.txt) ---------- */
+    .aviso-bar { background: var(--ink); color: #fff; text-align: center; padding: 10px 16px; font-size: .92rem; font-weight: 500; }
+    .aviso-form { margin: 16px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--orange-soft); color: var(--ink); font-size: .9rem; font-weight: 500; max-width: none; }
+
+    /* ---------- Horario y etiqueta Abierto/Cerrado ---------- */
+    .horario { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px; font-size: .9rem; color: var(--muted); }
+    .estado { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; font-size: .82rem; font-weight: 600; background: #fff; color: var(--ink); }
+    .estado::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #c9c0b0; }
+    .estado.abierto::before { background: var(--green); box-shadow: 0 0 0 3px rgba(37, 211, 102, .25); }
+    .estado.cerrado::before { background: #d64545; }
+    .order .horario { justify-content: center; color: #fff3ea; margin: -14px 0 26px; position: relative; z-index: 1; }
+
+    .order-form .hint { text-align: center; color: var(--muted); font-size: .85rem; margin: 10px 0 0; max-width: none; }
+
     footer { border-top: 1px solid var(--line); padding: 28px 0 96px; font-size: .88rem; color: var(--muted); }
     footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
     footer img { height: 44px; width: auto; }
@@ -263,6 +326,8 @@
 </head>
 <body>
 
+  <div class="aviso-bar" id="aviso" hidden></div>
+
   <header class="top">
     <div class="wrap">
       <nav class="nav-left">
@@ -272,7 +337,7 @@
       </nav>
       <a class="brand" href="#inicio" aria-label="Roll Sushi, inicio"><img src="img/logo.png" alt="Roll Sushi"></a>
       <div class="nav-right">
-        <a class="btn btn-ghost" href="#pedir">Contacto</a>
+        <a class="btn btn-dark" href="#pedir">Hacer pedido</a>
       </div>
     </div>
   </header>
@@ -287,12 +352,10 @@
           </h1>
           <p class="lead">La experiencia del sushi en forma de hamburguesa: pan de arroz crujiente, pescado fresco, kani salad, aguacate y tus salsas favoritas.</p>
           <div class="cta-row">
-            <a class="btn btn-dark" href="#sabores">Ver menú</a>
-            <a class="btn btn-ghost" href="https://wa.me/50686572650?text=Hola%20Roll%20Sushi%2C%20quiero%20pedir%20una%20Sushi%20Burger" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
-              Pedir por WhatsApp
-            </a>
+            <a class="btn btn-order" href="#pedir">🍣 Hacer mi pedido</a>
+            <a class="btn btn-ghost" href="#sabores">Ver menú</a>
           </div>
+          <p class="horario"><span class="estado"></span> <span class="horario-texto"></span></p>
           <div class="flavors-mini">
             <div class="stack" aria-hidden="true"><span>🍣</span><span>🐟</span><span>🍤</span><span>🍗</span></div>
             <p><b>4 sabores</b><br>Salmón, atún, camarón y pollo teriyaki</p>
@@ -303,9 +366,7 @@
           <div class="ring"></div>
           <img class="photo" src="img/hero-salmon.jpg" alt="Sushi Burgers de salmón y atún con kani salad y aguacate">
           <span class="kanji" aria-hidden="true">寿司バーガー</span>
-          <div class="float-chip chip-price">Desde<b>₡4.500</b></div>
-          <div class="float-chip chip-new"><i aria-hidden="true">🍗</i> ¡Nuevo! Pollo teriyaki</div>
-        </div>
+          <div class="float-chip chip-price">Desde<b>₡4.500</b></div>        </div>
       </div>
     </section>
 
@@ -356,8 +417,7 @@
             <p>Camarón jugoso para los que aman los mariscos.</p>
             <div class="price">₡4.500</div>
           </article>
-          <article class="flavor is-new">
-            <span class="tag">Nuevo</span>
+          <article class="flavor">
             <div class="ico" aria-hidden="true">🍗</div>
             <h3>Pollo Teriyaki</h3>
             <p>Pollo glaseado en salsa teriyaki. Ideal si no comés pescado.</p>
@@ -379,7 +439,7 @@
             <li>Aguacate fresco</li>
             <li>Kani salad cremosa</li>
             <li>Tu proteína: salmón, atún, camarón o pollo teriyaki</li>
-            <li>Salsas, ajonjolí y cebollino por encima</li>
+            <li>Salsas y ajonjolí por encima</li>
           </ul>
           <p class="sauces-title">Escogé 3 salsas:</p>
           <div class="sauces">
@@ -409,14 +469,48 @@
     <section id="pedir" class="order">
       <div class="wrap">
         <div class="order-box">
-          <h2>¿Se te antojó?</h2>
-          <p>Escribinos por WhatsApp, decinos tu sabor y tus 3 salsas, y te la tenemos lista.</p>
-          <div class="cta-row">
-            <a class="btn btn-white" href="https://wa.me/50686572650?text=Hola%20Roll%20Sushi%2C%20quiero%20pedir%20una%20Sushi%20Burger" target="_blank" rel="noopener">Pedir por WhatsApp</a>
-            <a class="btn btn-ghost btn-line" href="https://www.instagram.com/roll_sushi_cr/" target="_blank" rel="noopener">Instagram</a>
+          <h2>Armá tu pedido</h2>
+          <p>Elegí tu sabor y tus 3 salsas. Al final te abrimos WhatsApp con el pedido listo para enviar.</p>
+          <p class="horario"><span class="estado"></span> <span class="horario-texto"></span></p>
+
+          <div class="order-form">
+            <p class="step">1. Elegí el sabor</p>
+            <div class="choices" id="op-sabor"></div>
+
+            <p class="step">2. Escogé 3 salsas <span class="count" id="salsas-cuenta">0/3</span></p>
+            <div class="choices" id="op-salsas"></div>
+            <button type="button" class="btn btn-dark add" id="agregar" disabled>+ Agregar al pedido</button>
+
+            <p class="step">3. Tu pedido</p>
+            <ul class="cart" id="lista"></ul>
+            <p class="empty" id="vacio">Todavía no agregaste ninguna burger.</p>
+            <div class="total">Total <b id="total">₡0</b></div>
+
+            <p class="step">4. Tus datos</p>
+            <label class="field">Nombre <input id="nombre" autocomplete="name"></label>
+            <div class="choices" style="margin-top:12px">
+              <label class="choice"><input type="radio" name="entrega" value="Retiro" checked> Retiro</label>
+              <label class="choice"><input type="radio" name="entrega" value="Uber Flash"> Uber Flash</label>
+            </div>
+            <div class="pickup" id="retiro-info" hidden></div>
+
+            <p class="step">5. Forma de pago</p>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="pago" value="SINPE Móvil" checked> SINPE Móvil</label>
+              <label class="choice" id="op-efectivo"><input type="radio" name="pago" value="Efectivo al retirar"> Efectivo al retirar</label>
+            </div>
+            <div class="pickup" id="pago-info"></div>
+            <label class="field">Hora (opcional) <input id="hora" type="time"></label>
+            <label class="field">Notas (opcional) <input id="notas" placeholder="Ej: sin ajonjolí"></label>
+
+            <p class="aviso-form" id="aviso-pedido" hidden></p>
+            <button type="button" class="btn btn-wa" id="enviar" disabled>Enviar pedido por WhatsApp</button>
+            <p class="hint" id="falta"></p>
           </div>
-          <a class="phone" href="tel:+50686572650">8657-2650</a>
-        </div>
+
+          <div class="cta-row">
+            <a class="btn btn-ghost btn-line" href="https://www.instagram.com/roll_sushi_cr/" target="_blank" rel="noopener">Instagram</a>
+          </div>        </div>
       </div>
     </section>
   </main>
@@ -429,9 +523,206 @@
     </div>
   </footer>
 
-  <a class="wa-float" href="https://wa.me/50686572650?text=Hola%20Roll%20Sushi%2C%20quiero%20pedir%20una%20Sushi%20Burger" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp">
+  <a class="wa-float" id="wa-flotante" href="#pedir" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
   </a>
+
+  <script>
+    // ===== Datos del pedido: cambiá aquí precios, sabores y salsas =====
+    const NUMERO = "50686572650";  // tu WhatsApp, con 506 adelante. Es el ÚNICO lugar donde está tu número.
+    const SABORES = { "Salmón": 4500, "Atún": 4500, "Camarón": 4500, "Pollo Teriyaki": 4500 };
+    const SALSAS = ["Unagi", "Mango", "Culantro mayo", "Spicy mayo"];
+    const SALSAS_POR_BURGER = 3;
+
+    // Horario (hora de Costa Rica). Días: 0=domingo, 1=lunes ... 5=viernes, 6=sábado
+    const DIAS_ABIERTO = [5, 6, 0];
+    const ABRE = 14;     // 2 pm
+    const CIERRA = 20;   // 8 pm
+    const HORARIO_TEXTO = "Viernes, sábado y domingo · 2 pm a 8 pm";
+
+    // Dónde retiran (dejalo vacío "" si todavía no querés mostrarlo)
+    const DIRECCION_RETIRO = "100 m norte de Serviplaza Don Pancho, frente a Condominio Corintos";
+    // Datos para pagar por SINPE Móvil (se muestran en el formulario)
+    const SINPE_NUMERO = "8657-2650";
+
+    const MAPA_RETIRO ="https://maps.app.goo.gl/vkgFMpKnZ12rFW2a7";  // enlace de Google Maps (opcional)
+
+    // ===== Lo de abajo hace funcionar el formulario =====
+    let sabor = null;     // sabor elegido ahora
+    let salsas = [];      // salsas elegidas ahora
+    const pedido = [];    // burgers agregadas: { sabor, salsas, cantidad }
+    const $ = (id) => document.getElementById(id);
+    const colones = (n) => "₡" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    const entrega = () => document.querySelector("input[name=entrega]:checked").value;
+    const pago = () => document.querySelector("input[name=pago]:checked").value;
+    const total = () => pedido.reduce((suma, b) => suma + SABORES[b.sabor] * b.cantidad, 0);
+
+    function crearBotones(contenedor, opciones, alTocar) {
+      for (const opcion of opciones) {
+        const boton = document.createElement("button");
+        boton.type = "button";
+        boton.className = "choice";
+        boton.dataset.valor = opcion;
+        boton.textContent = opcion;
+        boton.onclick = () => { alTocar(opcion); pintar(); };
+        contenedor.append(boton);
+      }
+    }
+
+    crearBotones($("op-sabor"), Object.keys(SABORES), (s) => { sabor = s; });
+    crearBotones($("op-salsas"), SALSAS, (s) => {
+      if (salsas.includes(s)) salsas = salsas.filter((x) => x !== s);  // tocar de nuevo = quitar
+      else if (salsas.length < SALSAS_POR_BURGER) salsas.push(s);
+    });
+
+    $("agregar").onclick = () => {
+      const elegidas = SALSAS.filter((s) => salsas.includes(s));  // siempre en el mismo orden
+      const igual = pedido.find((b) => b.sabor === sabor && b.salsas.join() === elegidas.join());
+      if (igual) igual.cantidad++;
+      else pedido.push({ sabor, salsas: elegidas, cantidad: 1 });
+      sabor = null;
+      salsas = [];
+      pintar();
+    };
+
+    // Actualiza la pantalla cada vez que algo cambia
+    function pintar() {
+      for (const b of $("op-sabor").children) b.setAttribute("aria-pressed", b.dataset.valor === sabor);
+      for (const b of $("op-salsas").children) b.setAttribute("aria-pressed", salsas.includes(b.dataset.valor));
+      $("salsas-cuenta").textContent = `${salsas.length}/${SALSAS_POR_BURGER}`;
+      $("agregar").disabled = !sabor || salsas.length !== SALSAS_POR_BURGER;
+
+      $("lista").innerHTML = "";
+      pedido.forEach((b, i) => {
+        const fila = document.createElement("li");
+        fila.innerHTML = `<span></span><b></b><button type="button" class="remove" aria-label="Quitar">✕</button>`;
+        fila.querySelector("span").innerHTML = `${b.cantidad}× ${b.sabor}<small></small>`;
+        fila.querySelector("small").textContent = b.salsas.join(", ");
+        fila.querySelector("b").textContent = colones(SABORES[b.sabor] * b.cantidad);
+        fila.querySelector("button").onclick = () => { pedido.splice(i, 1); pintar(); };
+        $("lista").append(fila);
+      });
+      $("vacio").hidden = pedido.length > 0;
+      $("total").textContent = colones(total());
+
+      pintarRetiro(entrega());
+
+      // Con Uber Flash solo se puede pagar por SINPE (por adelantado)
+      const conUber = entrega() === "Uber Flash";
+      $("op-efectivo").hidden = conUber;
+      if (conUber) document.querySelector("input[name=pago][value='SINPE Móvil']").checked = true;
+      pintarPago(pago(), conUber);
+      const falta = [];
+      if (!pedido.length) falta.push("agregá al menos una burger");
+      if (!$("nombre").value.trim()) falta.push("escribí tu nombre");      $("enviar").disabled = falta.length > 0;
+      const aviso = estaAbierto() ? "" : " Ahora estamos cerrados: lo confirmamos cuando abramos.";
+      $("falta").textContent = (falta.length ? "Falta: " + falta.join(", ") + "." : "Se va a abrir WhatsApp con tu pedido. Solo tocá Enviar.") + aviso;
+    }
+
+    // ¿Está abierto ahora? Usa la hora de Costa Rica, aunque el cliente esté en otro país
+    function horaCostaRica() {
+      return new Date(new Date().toLocaleString("en-US", { timeZone: "America/Costa_Rica" }));
+    }
+    function estaAbierto() {
+      const ahora = horaCostaRica();
+      return DIAS_ABIERTO.includes(ahora.getDay()) && ahora.getHours() >= ABRE && ahora.getHours() < CIERRA;
+    }
+    function proximaApertura() {
+      const nombres = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+      const ahora = horaCostaRica();
+      if (DIAS_ABIERTO.includes(ahora.getDay()) && ahora.getHours() < ABRE) return "hoy";
+      for (let i = 1; i <= 7; i++) {
+        const dia = (ahora.getDay() + i) % 7;
+        if (DIAS_ABIERTO.includes(dia)) return i === 1 ? "mañana" : "el " + nombres[dia];
+      }
+    }
+    function pintarHorario() {
+      const abierto = estaAbierto();
+      const hora = ABRE > 12 ? (ABRE - 12) + " pm" : ABRE + " am";
+      for (const e of document.querySelectorAll(".estado")) {
+        e.className = "estado " + (abierto ? "abierto" : "cerrado");
+        e.textContent = abierto ? "Abierto ahora" : `Cerrado · abrimos ${proximaApertura()} a las ${hora}`;
+      }
+      for (const e of document.querySelectorAll(".horario-texto")) e.textContent = HORARIO_TEXTO;
+    }
+
+    // Caja con tu dirección: se muestra para "Retiro" y para "Uber Flash"
+    function pintarRetiro(tipo) {
+      const caja = $("retiro-info");
+      caja.hidden = !DIRECCION_RETIRO;
+      if (caja.hidden || caja.dataset.tipo === tipo) return;  // ya está dibujada
+      caja.dataset.tipo = tipo;
+      caja.textContent = (tipo === "Uber Flash" ? "🛵 Mandá tu Uber Flash a: " : "📍 Retirás en: ") + DIRECCION_RETIRO + " ";
+
+      const copiar = document.createElement("button");
+      copiar.type = "button"; copiar.className = "copiar"; copiar.textContent = "Copiar";
+      copiar.onclick = () => navigator.clipboard.writeText(DIRECCION_RETIRO).then(() => { copiar.textContent = "¡Copiada!"; });
+      caja.append(copiar);
+
+      if (MAPA_RETIRO) {
+        const mapa = document.createElement("a");
+        mapa.href = MAPA_RETIRO; mapa.target = "_blank"; mapa.rel = "noopener"; mapa.textContent = " Ver en el mapa";
+        caja.append(mapa);
+      }
+      if (tipo === "Uber Flash") {
+        const nota = document.createElement("small");
+        nota.textContent = "Te avisamos por WhatsApp cuando esté lista, y ahí pedís el Uber Flash (lo pagás vos en la app).";
+        caja.append(nota);
+      }
+    }
+
+    // Caja con las instrucciones de pago
+    function pintarPago(tipo, conUber) {
+      const caja = $("pago-info");
+      const clave = tipo + conUber;
+      if (caja.dataset.clave === clave) return;  // ya está dibujada
+      caja.dataset.clave = clave;
+
+      if (tipo !== "SINPE Móvil") {
+        caja.textContent = "💵 Pagás en efectivo cuando retirás.";
+        return;
+      }
+      caja.textContent = `💳 SINPE Móvil al ${SINPE_NUMERO} `;
+      const copiar = document.createElement("button");
+      copiar.type = "button"; copiar.className = "copiar"; copiar.textContent = "Copiar";
+      copiar.onclick = () => navigator.clipboard.writeText(SINPE_NUMERO.replace(/\D/g, "")).then(() => { copiar.textContent = "¡Copiado!"; });
+      caja.append(copiar);
+      const nota = document.createElement("small");
+      nota.textContent = "Pagá cuando te confirmemos el pedido por WhatsApp. Poné tu nombre en el detalle y mandanos el comprobante." +
+        (conUber ? " Con Uber Flash, el pago es antes de enviar." : "");
+      caja.append(nota);
+    }
+
+    // Aviso temporal: lee aviso.txt (las líneas con # no se muestran)
+    fetch("aviso.txt?v=" + Date.now())
+      .then((r) => (r.ok ? r.text() : ""))
+      .then((texto) => {
+        const aviso = texto.split("\n").filter((l) => !l.trim().startsWith("#")).join(" ").trim();
+        for (const id of ["aviso", "aviso-pedido"]) {
+          $(id).textContent = aviso;
+          $(id).hidden = !aviso;
+        }
+      })
+      .catch(() => {});  // si no se puede leer, simplemente no muestra aviso
+
+    // Arma la comanda y abre WhatsApp
+    $("enviar").onclick = () => {
+      const lineas = ["🧾 *NUEVO PEDIDO · Roll Sushi*", ""];
+      for (const b of pedido) lineas.push(`${b.cantidad}× ${b.sabor} (${b.salsas.join(", ")})`);
+      lineas.push("", `*Total:* ${colones(total())}`, `*Nombre:* ${$("nombre").value.trim()}`, `*Entrega:* ${entrega() === "Uber Flash" ? "Uber Flash (lo pide el cliente)" : entrega()}`, `*Pago:* ${pago()}`);      if ($("hora").value) lineas.push(`*Hora:* ${$("hora").value}`);
+      if ($("notas").value.trim()) lineas.push(`*Notas:* ${$("notas").value.trim()}`);
+      window.open(`https://wa.me/${NUMERO}?text=${encodeURIComponent(lineas.join("\n"))}`, "_blank");
+    };
+
+    $("nombre").oninput = pintar;
+    for (const r of document.querySelectorAll("input[name=entrega], input[name=pago]")) r.onchange = pintar;
+    // El botón verde flotante usa el mismo número que el formulario
+    $("wa-flotante").href = `https://wa.me/${NUMERO}?text=${encodeURIComponent("Hola Roll Sushi, tengo una consulta")}`;
+
+    pintarHorario();
+    pintar();
+    setInterval(() => { pintarHorario(); pintar(); }, 60000);  // revisa cada minuto
+  </script>
 
 </body>
 </html>
