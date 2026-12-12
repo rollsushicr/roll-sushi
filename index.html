@@ -542,6 +542,9 @@
 
     // Dónde retiran (dejalo vacío "" si todavía no querés mostrarlo)
     const DIRECCION_RETIRO = "100 m norte de Serviplaza Don Pancho, frente a Condominio Corintos";
+    // Planilla de ventas (Google Sheets): cada pedido se anota ahí solo
+    const URL_PLANILLA = "https://script.google.com/macros/s/AKfycbz-iLP5vhtgzsEUQOY8MIiu23ufiRm4Trb_Oszn9gqd7rivsaMsyu6qqIRRQMaVVID0/exec";
+
     // Datos para pagar por SINPE Móvil (se muestran en el formulario)
     const SINPE_NUMERO = "8657-2650";
 
@@ -672,6 +675,21 @@
       }
     }
 
+    // Manda una copia del pedido a la planilla de ventas.
+    // Si falla (sin internet, etc.), el pedido igual sale por WhatsApp.
+    function anotarEnPlanilla() {
+      if (!URL_PLANILLA) return;
+      const datos = {
+        nombre: $("nombre").value.trim(), total: total(), entrega: entrega(), pago: pago(),
+        hora: $("hora").value, notas: $("notas").value.trim(), items: pedido,
+      };
+      fetch(URL_PLANILLA, {
+        method: "POST", mode: "no-cors", keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(datos),
+      }).catch(() => {});
+    }
+
     // Caja con las instrucciones de pago
     function pintarPago(tipo, conUber) {
       const caja = $("pago-info");
@@ -712,6 +730,7 @@
       for (const b of pedido) lineas.push(`${b.cantidad}× ${b.sabor} (${b.salsas.join(", ")})`);
       lineas.push("", `*Total:* ${colones(total())}`, `*Nombre:* ${$("nombre").value.trim()}`, `*Entrega:* ${entrega() === "Uber Flash" ? "Uber Flash (lo pide el cliente)" : entrega()}`, `*Pago:* ${pago()}`);      if ($("hora").value) lineas.push(`*Hora:* ${$("hora").value}`);
       if ($("notas").value.trim()) lineas.push(`*Notas:* ${$("notas").value.trim()}`);
+      anotarEnPlanilla();
       window.open(`https://wa.me/${NUMERO}?text=${encodeURIComponent(lineas.join("\n"))}`, "_blank");
     };
 
