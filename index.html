@@ -277,7 +277,7 @@
     .order-form .total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; font-weight: 600; }
     .order-form .total b { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 1.8rem; color: var(--orange); }
     .field { display: grid; gap: 4px; margin-top: 12px; font-size: .88rem; font-weight: 500; }
-    .field input, .field textarea {
+    .field input, .field textarea, .field select {
       font: inherit; font-weight: 400; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; width: 100%;
     }
     .field small { color: var(--muted); font-weight: 400; }
@@ -500,7 +500,7 @@
               <label class="choice" id="op-efectivo"><input type="radio" name="pago" value="Efectivo al retirar"> Efectivo al retirar</label>
             </div>
             <div class="pickup" id="pago-info"></div>
-            <label class="field">Hora (opcional) <input id="hora" type="time"></label>
+            <label class="field">Hora de retiro <select id="hora"></select><small id="hora-nota"></small></label>
             <label class="field">Notas (opcional) <input id="notas" placeholder="Ej: sin ajonjolí"></label>
 
             <p class="aviso-form" id="aviso-pedido" hidden></p>
@@ -539,7 +539,8 @@
     const DIAS_ABIERTO = [5, 6, 0];
     const ABRE = 14;     // 2 pm
     const CIERRA = 20;   // 8 pm
-    const HORARIO_TEXTO = "Viernes, sábado y domingo · 2 pm a 8 pm";
+    const CADA_MINUTOS = 30;  // horas de retiro: 2:00, 2:30, 3:00...
+    const HORARIO_TEXTO ="Viernes, sábado y domingo · 2 pm a 8 pm";
 
     // Dónde retiran (dejalo vacío "" si todavía no querés mostrarlo)
     const DIRECCION_RETIRO = "100 m norte de Serviplaza Don Pancho, frente a Condominio Corintos";
@@ -651,6 +652,27 @@
       for (const e of document.querySelectorAll(".horario-texto")) e.textContent = HORARIO_TEXTO;
     }
 
+    // Lista de horas de retiro: solo dentro del horario, y sin las que ya pasaron
+    function formatoHora(minutos) {
+      const h = Math.floor(minutos / 60), m = String(minutos % 60).padStart(2, "0");
+      return `${h > 12 ? h - 12 : h}:${m} ${h >= 12 ? "pm" : "am"}`;
+    }
+    function pintarHoras() {
+      const lista = $("hora"), elegida = lista.value;
+      const abierto = estaAbierto();
+      const ahora = horaCostaRica();
+      const minutosAhora = ahora.getHours() * 60 + ahora.getMinutes();
+
+      lista.innerHTML = "";
+      lista.append(new Option(abierto ? "Lo antes posible" : "Apenas abramos", ""));
+      for (let m = ABRE * 60; m < CIERRA * 60; m += CADA_MINUTOS) {
+        if (abierto && m < minutosAhora + 15) continue;  // ya pasó o es muy pronto
+        lista.append(new Option(formatoHora(m), formatoHora(m)));
+      }
+      lista.value = [...lista.options].some((o) => o.value === elegida) ? elegida : "";
+      $("hora-nota").textContent = abierto ? "" : `Estamos cerrados: la hora es para ${proximaApertura()}.`;
+    }
+
     // Caja con tu dirección: se muestra para "Retiro" y para "Uber Flash"
     function pintarRetiro(tipo) {
       const caja = $("retiro-info");
@@ -682,7 +704,7 @@
       if (!URL_PLANILLA) return;
       const datos = {
         nombre: $("nombre").value.trim(), total: total(), entrega: entrega(), pago: pago(),
-        hora: $("hora").value, notas: $("notas").value.trim(), items: pedido,
+        hora: $("hora").value || $("hora").selectedOptions[0].text, notas: $("notas").value.trim(), items: pedido,
       };
       fetch(URL_PLANILLA, {
         method: "POST", mode: "no-cors", keepalive: true,
@@ -729,7 +751,7 @@
     $("enviar").onclick = () => {
       const lineas = ["🧾 *NUEVO PEDIDO · Roll Sushi*", ""];
       for (const b of pedido) lineas.push(`${b.cantidad}× ${b.sabor} (${b.salsas.join(", ")})`);
-      lineas.push("", `*Total:* ${colones(total())}`, `*Nombre:* ${$("nombre").value.trim()}`, `*Entrega:* ${entrega() === "Uber Flash" ? "Uber Flash (lo pide el cliente)" : entrega()}`, `*Pago:* ${pago()}`);      if ($("hora").value) lineas.push(`*Hora:* ${$("hora").value}`);
+      lineas.push("", `*Total:* ${colones(total())}`, `*Nombre:* ${$("nombre").value.trim()}`, `*Entrega:* ${entrega() === "Uber Flash" ? "Uber Flash (lo pide el cliente)" : entrega()}`, `*Pago:* ${pago()}`);      lineas.push(`*Hora:* ${$("hora").value || $("hora").selectedOptions[0].text}`);
       if ($("notas").value.trim()) lineas.push(`*Notas:* ${$("notas").value.trim()}`);
       anotarEnPlanilla();
       window.open(`https://wa.me/${NUMERO}?text=${encodeURIComponent(lineas.join("\n"))}`, "_blank");
@@ -741,8 +763,9 @@
     $("wa-flotante").href = `https://wa.me/${NUMERO}?text=${encodeURIComponent("Hola Roll Sushi, tengo una consulta")}`;
 
     pintarHorario();
+    pintarHoras();
     pintar();
-    setInterval(() => { pintarHorario(); pintar(); }, 60000);  // revisa cada minuto
+    setInterval(() => { pintarHorario(); pintarHoras(); pintar(); }, 60000);  // revisa cada minuto
   </script>
 
 </body>
