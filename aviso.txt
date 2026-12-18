@@ -2,4 +2,4 @@
 # Escribí tu aviso en la línea de abajo (las líneas que empiezan con # no se muestran).
 # Si no hay nada escrito debajo, no aparece ningún aviso.
 # Ejemplo:  🔥 Estamos con muchos pedidos, puede demorar unos 40 minutos. ¡Gracias por aguardar!
-
+Estamos con muchos pedidos, puede demorar unas 1 hora tu pedido. Gracias por aguardar!
