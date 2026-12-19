@@ -2,4 +2,4 @@
 # Escribí tu aviso en la línea de abajo (las líneas que empiezan con # no se muestran).
 # Si no hay nada escrito debajo, no aparece ningún aviso.
 # Ejemplo:  🔥 Estamos con muchos pedidos, puede demorar unos 40 minutos. ¡Gracias por aguardar!
-Cerramos temprano acabamos produccion regresamos mañana a las 2pm. Gracias por la comprención! 
+#Cerramos temprano acabamos produccion regresamos mañana a las 2pm. Gracias por la comprención! 
