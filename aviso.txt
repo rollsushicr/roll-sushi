@@ -3,4 +3,3 @@
 # Si no hay nada escrito debajo, no aparece ningún aviso.
 # Ejemplo:  🔥 Estamos con muchos pedidos, puede demorar unos 40 minutos. ¡Gracias por aguardar!
 #Cerramos temprano acabamos produccion regresamos mañana a las 2pm. Gracias por la comprención! 
-Feliz Navidad, el dia de hoy estamos cerrados retornamos mañana con nuestro horario regular
